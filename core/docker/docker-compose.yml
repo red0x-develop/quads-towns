@@ -1,0 +1,15 @@
+services:
+    river-node:
+        build:
+            dockerfile: ./Dockerfile
+            context: ../
+        ports:
+            - '5180:5180'
+        extra_hosts:
+            - 'localhost:host-gateway'
+        volumes:
+            # attach local run_files to the container
+            - ../run_files:/run_files
+            - $HOME/river-ca-cert.pem:/root/river-ca-cert.pem
+            - $HOME/river-ca-key.pem:/root/river-ca-key.pem
+            - ../scripts/register-ca.sh:/register-ca.sh

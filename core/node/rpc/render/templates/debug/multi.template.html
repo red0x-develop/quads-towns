@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Protocol and Node Responses</title>
+    <style>
+      body {
+        font-family: monospace;
+      }
+
+      .success {
+        color: green;
+      }
+
+      .error {
+        color: red;
+      }
+
+      table,
+      th,
+      td {
+        border: 1px solid black;
+        border-collapse: collapse;
+      }
+
+      th,
+      td {
+        padding: 8px;
+        text-align: center;
+      }
+
+      .tooltip {
+        position: relative;
+        display: inline-block;
+      }
+
+      .tooltip .tooltiptext {
+        visibility: hidden;
+        background-color: white;
+        color: black;
+        text-align: left;
+        border: 1px solid black;
+        padding: 5px;
+        position: absolute;
+        z-index: 1;
+        top: 100%;
+        left: 50%;
+        transform: translateX(-50%);
+        white-space: pre;
+        margin-top: 5px;
+        min-width: max-content;
+      }
+
+      .tooltip:hover .tooltiptext {
+        visibility: visible;
+      }
+    </style>
+  </head>
+  <!-- prettier-ignore -->
+
+  <body>
+  <h2>Node Response Times</h2>
+  <table>
+    <!-- Header row -->
+    <tr>
+      <th>Node</th>
+      <th>HTTP/1.1</th>
+      <th>HTTP/2</th>
+      <th>GRPC</th>
+      <th>Version</th>
+      <th>Uptime</th>
+      <th>Address</th>
+      <th>Status in Contract</th>
+      <th>Operator</th>
+      <th>River Eth Balance</th>
+      <th>Base Eth Balance</th>
+    </tr>
+
+    <!-- Data rows for each Node -->
+    {{range .Status.Nodes}}
+    <tr>
+      <th><a href="{{.Record.Url}}/debug/multi">{{.Record.Url}}</a>{{if .Local}} <b>*</b>{{end}}</th>
+      {{with .Http11}}
+      <td class="{{if .Success}}success{{else}}error{{end}}">
+        {{.StatusText}} {{.Elapsed}}
+      </td>
+      {{end}}
+      {{with .Http20}}
+      <td class="{{if .Success}}success{{else}}error{{end}}">
+        {{.StatusText}} {{.Elapsed}}
+      </td>
+      {{end}} {{with .Grpc}}
+      <td class="{{if .Success}}success{{else}}error{{end}}">
+        {{.StatusText}} {{.Elapsed}}
+      </td>
+      <td>{{.Version}}</td>
+      <td>
+        <div class="tooltip">
+          {{.Uptime}}
+          <span class="tooltiptext">Start time: <span class="timeconvert">{{.StartTime}}</span>&#10;UTC: {{.StartTime}}</span>
+        </div>
+      </td>
+      {{end}}
+      <td>{{.Record.Address}}</td>
+      <td>{{.Record.Status}} ({{.Record.StatusText}})</td>
+      <td>{{.Record.Operator}}</td>
+      <td>{{.RiverEthBalance}}</td>
+      <td>{{.BaseEthBalance}}</td>
+      <td style="display: none;">{{.ToJson}}</td>
+    </tr>
+    {{end}}
+  </table>
+  <div class="tooltip">
+    Current Time: <span class="timeconvert">{{.Status.QueryTime}}</span><br />
+    Elapsed Time: {{.Status.Elapsed}}
+    <span class="tooltiptext">UTC: {{.Status.QueryTime}}</span>
+  </div>
+  <div style="margin-top: 10px; color: #666;">Click on any row to view detailed response data</div>
+  <div id="details" style="margin-top: 20px; display: none;">
+    <h3>Response Details</h3>
+    <div id="node-url"></div>
+    <pre id="details-content"></pre>
+  </div>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      var times = document.querySelectorAll('.timeconvert');
+      times.forEach(function (time) {
+        try {
+          var originalTime = time.textContent;
+          var localTime = new Date(originalTime).toLocaleString();
+          time.textContent = localTime;
+        } catch (e) {
+          console.error('Error converting time:', e);
+        }
+      });
+
+      // Add click handlers to table rows
+      var rows = document.querySelectorAll('table tr');
+      rows.forEach(function(row, index) {
+        if (index === 0) return; // Skip header row
+        row.style.cursor = 'pointer';
+        row.addEventListener('click', function() {
+          var details = document.getElementById('details');
+          var detailsContent = document.getElementById('details-content');
+          var nodeUrl = document.getElementById('node-url');
+          var jsonData = this.querySelector('td:last-child').textContent;
+          var url = this.querySelector('th a').textContent + '/debug';
+          
+          try {
+            var parsed = JSON.parse(jsonData);
+            detailsContent.textContent = JSON.stringify(parsed, null, 2);
+            nodeUrl.innerHTML = `<a href="${url}">${url}</a>`;
+          } catch (e) {
+            detailsContent.textContent = jsonData;
+          }
+          details.style.display = 'block';
+        });
+      });
+    });
+  </script>
+</body>
+</html>

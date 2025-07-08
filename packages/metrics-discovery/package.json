@@ -1,0 +1,35 @@
+{
+    "name": "@towns-protocol/metrics-discovery",
+    "description": "",
+    "version": "0.0.15",
+    "author": "",
+    "license": "ISC",
+    "private": true,
+    "packageManager": "yarn@3.8.0",
+    "type": "module",
+    "main": "index.js",
+    "scripts": {
+        "build": "yarn typecheck && yarn compile",
+        "compile": "node ./esbuild.config.mjs",
+        "dev": "yarn build && yarn start",
+        "lint": "eslint . --ext .ts",
+        "start": "node ./dist/index.cjs",
+        "test": "echo \"Error: no test specified\" && exit 1",
+        "typecheck": "tsc --noEmit"
+    },
+    "dependencies": {
+        "@towns-protocol/generated": "workspace:^",
+        "@towns-protocol/web3": "workspace:^",
+        "esbuild-plugin-pino": "^2.2.0",
+        "ethers": "^5.7.2",
+        "pino": "^8.17.1",
+        "pino-pretty": "^13.0.0",
+        "zod": "^3.21.4"
+    },
+    "devDependencies": {
+        "esbuild": "^0.21.5",
+        "eslint": "^8.57.1",
+        "prettier": "^3.5.3",
+        "typescript": "^5.8.2"
+    }
+}

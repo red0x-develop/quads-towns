@@ -1,0 +1,44 @@
+---
+title: useThreads
+---
+Hook to get the threads from a stream.
+
+## Imports
+
+```ts
+import { useThreads } from '@towns-protocol/react-sdk'
+```
+
+## Definition
+
+```ts
+function useThreads(
+  streamId: string,
+  config?: ObservableConfig.FromObservable<TimelinesMap>,
+): ObservableValue<TimelinesMap>
+```
+
+**Source:** [useThreads](https://github.com/towns-protocol/towns/blob/main/packages/react-sdk/src/useThreads.ts)
+
+## Parameters
+
+### streamId
+
+- **Type:** `string`
+
+The id of the stream to get the threads from.
+
+### config
+
+- **Type:** `ObservableConfig.FromObservable<TimelinesMap>`
+- **Optional**
+
+Configuration options for the observable.
+
+## Return Type
+
+The threads of the stream as a map from the message eventId to a thread.
+
+```ts
+ObservableValue<TimelinesMap>
+```

@@ -1,0 +1,1 @@
+{"level":"INFO","timestamp":"[TIMESTAMP]","msg":"test message","databaseConfig":{"Host":"localhost","Port":5432,"User":"user","Database":"testdb","Extra":"extra","StartupDelay":0,"IsolationLevel":"","NumPartitions":256,"DebugTransactions":false}}

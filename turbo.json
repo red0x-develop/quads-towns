@@ -1,0 +1,60 @@
+{
+    "$schema": "https://turborepo.org/schema.json",
+    "tasks": {
+        "test": {
+            "dependsOn": ["build"],
+            "cache": false,
+            "outputs": []
+        },
+        "test:ci": {
+            "dependsOn": ["build"],
+            "cache": false,
+            "outputs": []
+        },
+        "test:integration": {
+            "dependsOn": ["build"],
+            "cache": false,
+            "outputs": []
+        },
+        "test:ci:multi:ne": {
+            "dependsOn": ["build"],
+            "cache": false,
+            "outputs": []
+        },
+        "test:ci:multi:ent": {
+            "dependsOn": ["build"],
+            "cache": false,
+            "outputs": []
+        },
+        "test:ci:multi:ent:legacy": {
+            "dependsOn": ["build"],
+            "cache": false,
+            "outputs": []
+        },
+        "test:ci:with-entitlements": {
+            "dependsOn": ["build"],
+            "cache": false,
+            "outputs": []
+        },
+        "test:unit": {
+            "dependsOn": ["build"],
+            "cache": false,
+            "outputs": []
+        },
+        "test:build": {
+            "dependsOn": ["build"],
+            "cache": false,
+            "outputs": []
+        },
+        "build": {
+            // note: output globs are relative to each package's `package.json`
+            // (and not the monorepo root
+            "outputs": ["dist/**", "build/**", "out/**", "cache/**"],
+            "cache": true,
+            "dependsOn": ["^build"]
+        },
+        "lint": {
+            "cache": true
+        }
+    }
+}

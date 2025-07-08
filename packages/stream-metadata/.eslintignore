@@ -1,0 +1,4 @@
+vitest.config.ts
+vitest.setup.ts
+dist/
+node_modules/

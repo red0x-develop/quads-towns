@@ -1,0 +1,4 @@
+# This config is included in the docker image as default config.
+# CI and local tests use config-template.yaml
+# All prod defaults are populated by config.GetDefaultConfig().
+

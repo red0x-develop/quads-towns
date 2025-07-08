@@ -1,0 +1,95 @@
+/.yarn/*
+!/.yarn/patches
+!/.yarn/plugins
+!/.yarn/releases
+!/.yarn/sdks
+
+# Swap the comments on the following lines if you don't wish to use zero-installs
+# Documentation here: https://yarnpkg.com/features/zero-installs
+#/.yarn/cache
+#/.pnp.*
+lcov.info
+/**/yarn.lock
+
+/node_modules
+/**/node_modules
+/typechain-types
+/cache
+/artifacts
+.DS_Store
+coverage.json
+.npmrc
+
+
+# Contracts
+packages/contracts/.openzeppelin/unknown-*.json
+packages/contracts/docs/coverage
+packages/contracts/.env
+packages/contracts/.env.tpl
+packages/contracts/in
+.env
+
+abi/
+
+/docs
+
+clients/web/app/storybook-static
+
+/**/dist/
+/packages/proto/src/gen/
+
+packages/contracts/cache
+.eslintcache
+cache_hardhat
+artifacts_*
+tsconfig.tsbuildinfo
+
+
+!/packages/contracts/deployments
+/packages/contracts/deployments/base_anvil
+/packages/contracts/deployments/river_anvil
+/packages/contracts/deployments/alpha/base_anvil
+/packages/contracts/deployments/alpha/river_anvil
+/packages/contracts/deployments/local*
+/packages/contracts/typings
+/packages/contracts/broadcast
+
+
+*.pem
+
+# Local .terraform directories
+**/.terraform/*
+
+# .tfstate files
+*.tfstate
+*.tfstate.*
+
+# Local .terraform directories
+**/.terraform/*
+out/
+turbo-*.log
+
+# profiling files
+*.prof
+
+**/coverage
+**/.turbo
+servers/workers/*/dist/*
+
+.envrc
+bin/gen-bindings-remove-struct
+/core/**/run_files/
+
+go.work.sum
+
+/packages/stress-testing/.env
+/packages/stress/*/.env*
+
+.idea
+
+# Ponder
+packages/subgraph/.ponder
+packages/generated/**/*.bin
+
+# Claude local settings
+**/.claude/settings.local.json
